@@ -1,0 +1,276 @@
+﻿:root {
+    --bg: #f7f5ef;
+    --surface: #fffdf8;
+    --surface-2: #f2ecdf;
+    --text: #1f1d1a;
+    --muted: #6f685d;
+    --accent: #b0572a;
+    --accent-2: #dd8c5f;
+    --danger: #9c2f2f;
+    --line: #e4d9c7;
+    --ok: #2d7b53;
+    --radius: 14px;
+    --shadow: 0 12px 30px rgba(65, 36, 16, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+.page-bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 15% 15%, #fff5da 0, transparent 45%),
+        radial-gradient(circle at 90% 10%, #ffe7cc 0, transparent 35%),
+        linear-gradient(180deg, #f8f5eb 0%, #f2ede2 100%);
+    z-index: -3;
+}
+
+.page-glow {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -2;
+    opacity: 0.3;
+}
+
+.page-glow-left {
+    top: -60px;
+    left: -70px;
+    background: #f3c896;
+}
+
+.page-glow-right {
+    top: 220px;
+    right: -100px;
+    background: #efb08a;
+}
+
+.container {
+    width: min(980px, calc(100% - 2rem));
+    margin: 0 auto;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.brand {
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+}
+
+.nav-links a:hover {
+    background: var(--surface-2);
+}
+
+.content {
+    padding: 1rem 0 2rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.hero,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+.hero h1 {
+    margin-top: 0.35rem;
+}
+
+.hero-text {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    max-width: 62ch;
+}
+
+.hero-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+}
+
+.panel-head p {
+    color: var(--muted);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.field span {
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.field input[type="text"],
+.field input[type="number"] {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.62rem 0.72rem;
+    font-size: 1rem;
+}
+
+.field-check {
+    align-self: end;
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+}
+
+.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 0.62rem 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+}
+
+.btn-ghost {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: #f7e6e6;
+    color: var(--danger);
+}
+
+.debt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+}
+
+.debt-item {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.8rem;
+    display: grid;
+    gap: 0.7rem;
+}
+
+.debt-title {
+    font-weight: 700;
+}
+
+.debt-meta {
+    color: var(--muted);
+}
+
+.debt-state {
+    width: fit-content;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.debt-state.paid {
+    background: #dff3e9;
+    color: var(--ok);
+}
+
+.debt-state.unpaid {
+    background: #f5e8dd;
+    color: #955722;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.empty,
+.stub-box {
+    color: var(--muted);
+}
+
+.stub-box {
+    display: grid;
+    gap: 0.7rem;
+}
+
+@media (max-width: 760px) {
+    .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

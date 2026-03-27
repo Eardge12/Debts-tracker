@@ -1,0 +1,69 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h1>{{ title }}</h1>
+        
+    </div>
+
+    <form class="form-grid" action="/debts/create" method="post">
+        <label class="field">
+            <span>Название долга</span>
+            <input type="text" id="title" name="title" placeholder="Например: Аренда" required>
+        </label>
+
+        <label class="field">
+            <span>Сумма</span>
+            <input type="number" id="amount" name="amount" min="1" placeholder="100" required>
+        </label>
+
+        <label class="field field-check">
+            <input type="checkbox" id="is_paid" name="is_paid" value="true">
+            <span>Уже оплачено</span>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Добавить долг</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Список долгов</h2>
+        <p>Всего: {{ debts | length }}</p>
+    </div>
+
+    {% if debts %}
+    <ul class="debt-list">
+        {% for debt in debts %}
+        <li class="debt-item">
+            <div>
+                <p class="debt-title">{{ debt.title }}</p>
+                <p class="debt-meta">{{ debt.amount }} €</p>
+            </div>
+
+            <div class="debt-state {% if debt.is_paid %}paid{% else %}unpaid{% endif %}">
+                {% if debt.is_paid %}Оплачено{% else %}Не оплачено{% endif %}
+            </div>
+
+            <div class="actions">
+                <form action="/debts/{{ debt.id }}/change_status" method="post">
+                    <button class="btn btn-ghost" type="submit">
+                        {% if debt.is_paid %}Отметить как не оплачен{% else %}Отметить как оплачен{% endif %}
+                    </button>
+                </form>
+
+                <form action="/debts/{{ debt.id }}/delete" method="post">
+                    <button class="btn btn-danger" type="submit">Удалить</button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Пока нет долгов. Добавьте первый в форме выше.</p>
+    {% endif %}
+</section>
+{% endblock %}

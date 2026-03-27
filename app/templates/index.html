@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Пробная версия UI</p>
+    <h1>Учет долгов и расходов</h1>
+    <p class="hero-text">
+        Это тестовый фронтенд к вашему бэку FastAPI. Можно добавить долг,
+        поменять статус оплаты и удалить запись.
+    </p>
+
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="/debts">Открыть долги</a>
+        <a class="btn btn-ghost" href="/expenses">Открыть расходы</a>
+    </div>
+</section>
+{% endblock %}
