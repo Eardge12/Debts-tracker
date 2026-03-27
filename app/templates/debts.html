@@ -34,6 +34,7 @@
         <h2>Список долгов</h2>
         <p>Всего: {{ debts | length }}</p>
     </div>
+    <p>Общая сумма: {{ total_amount }} €</p>
 
     {% if debts %}
     <ul class="debt-list">

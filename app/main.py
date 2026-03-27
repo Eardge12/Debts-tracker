@@ -39,12 +39,14 @@ def get_debts(request: Request, session: SessionDep):
     statement = select(Debt)
     debts = session.exec(statement).all()
 
+    total_amount = sum(debt.amount for debt in debts if not debt.is_paid)
     return templates.TemplateResponse(
         request=request,
         name='debts.html',
         context={
             'title': 'Debts',
-            'debts': debts
+            'debts': debts,
+            'total_amount': total_amount
         }
     )
 @app.post('/debts/create',)
